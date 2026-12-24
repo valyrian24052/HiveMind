@@ -1,0 +1,126 @@
+/* History (SPEC D12): this part's styles, every class starting with .hi-.
+   The story hangs on one quiet line (the spine): month chapters and the end
+   of the story sit on it as nodes, every memory's mark is a node, and quiet
+   stretches turn it into a dashed line. Day labels stay in view beside their
+   memories on wide windows. */
+
+/* ---------- search, filters, the weekly bars ---------- */
+.hi-tools{display:grid;gap:12px;margin:0}
+.hi-tools .search{width:100%;max-width:520px}
+.hi-f{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;min-width:0}
+.hi-fl{flex:0 0 92px;font-size:.875rem;line-height:1.25rem;font-weight:600;color:var(--ink-3)}
+.hi-f .seg{min-width:0}
+.hi-chart{margin-top:32px}
+.hi-n{margin:32px 0 20px;font-size:.875rem;line-height:1.25rem;color:var(--ink-3)}
+@media (max-width:639px){.hi-fl{flex-basis:100%}}
+
+/* ---------- the story and its spine ---------- */
+.hi-story{position:relative;--hi-dl:160px;--hi-ax:calc(var(--hi-dl) + 28px);--hi-bx:calc(var(--hi-dl) + 56px);
+  --hi-sp:color-mix(in srgb,var(--ink-3) 32%,var(--sheet))}
+.hi-story::before{content:"";position:absolute;left:calc(var(--hi-ax) - .5px);top:14px;bottom:0;width:1px;background:var(--hi-sp)}
+.hi-story.hi-none{margin-top:40px}
+.hi-story.hi-none::before{display:none}
+
+/* a month is a chapter: its name on a ring, and what happened in it */
+.hi-mon{position:relative;padding-top:40px}
+.hi-mon:first-child,.hi-gap0+.hi-mon{padding-top:0}
+.hi-gap+.hi-mon{padding-top:8px}
+.hi-mh{position:relative;padding-left:var(--hi-bx);margin:0 0 22px}
+.hi-mh::before{content:"";position:absolute;left:calc(var(--hi-ax) - 7px);top:7px;width:14px;height:14px;border-radius:50%;background:var(--sheet);
+  box-shadow:inset 0 0 0 2px var(--hi-sp),0 0 0 4px var(--sheet)}
+.hi-mh h2{font:600 1.25rem/1.75rem var(--font-d);color:var(--ink)}
+.hi-mh h2 span{font-weight:400;color:var(--ink-3)}
+.hi-rc{margin-top:2px;font-size:.875rem;line-height:1.25rem;color:var(--ink-3)}
+
+/* a day: its label beside its memories (it stays in view while they scroll by) */
+.hi-day{position:relative;display:grid;grid-template-columns:var(--hi-dl) minmax(0,1fr);column-gap:16px;padding-bottom:12px}
+.hi-dh{position:sticky;top:calc((var(--topbar) + var(--inset) + 18px) / var(--zoom,1));align-self:start;display:flex;flex-direction:column;align-items:flex-end;
+  padding-top:4px;text-align:right;font-size:1rem;line-height:1.5rem;font-weight:600;color:var(--ink)}
+.hi-today .hi-d1{color:var(--accent)}
+.hi-d2{font-size:.875rem;line-height:1.25rem;font-weight:400;color:var(--ink-3)}
+.hi-es{list-style:none;min-width:0}
+
+/* one memory: its mark on the spine, the text first, then a quiet line of what it is */
+.hi-e,.hi-fold,.hi-q{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:16px}
+.hi-e,.hi-fold{padding:4px 0 20px}
+.hi-e{cursor:pointer}
+.hi-mk{position:relative;z-index:1;display:flex;justify-content:center;padding-top:4px}
+.hi-mk .st,.hi-mk .i{border-radius:50%;background:var(--sheet);box-shadow:0 0 0 4px var(--sheet)}
+.hi-mk .i{color:var(--ink-3)}
+.hi-b{min-width:0;max-width:47rem;margin:-6px -12px;padding:6px 12px;border-radius:10px;transition:background-color .15s var(--ease)}
+.hi-e:hover>.hi-b,.hi-e:has(.hi-go:focus-visible)>.hi-b{background:var(--wash)}
+.hi-t{font-size:1rem;line-height:1.5rem;color:var(--ink);overflow-wrap:anywhere;text-wrap:pretty}
+.hi-t .newdot{margin-right:8px;vertical-align:2px}
+.hi-old .hi-t{color:var(--ink-2)}
+.hi-clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.hi-all{min-height:24px;margin-top:2px}
+.hi-m.dots{margin-top:6px;font-size:.875rem;line-height:1.25rem;color:var(--ink-3)}
+.hi-m .sw{gap:6px}
+/* a dot between the parts of a quiet line, never at the start of a wrapped line: each dot sits in
+   the space before its part, and the line's left edge (where a wrapped line's first dot falls) is cut off */
+.hi-m.dots,.hi-ft.dots{--hi-dot:22px;display:flex;gap:4px 0;margin-left:calc(0px - var(--hi-dot));clip-path:inset(-8px -8px -8px calc(var(--hi-dot) - 8px))}
+.hi-m.dots>*,.hi-ft.dots>*{position:relative;padding-left:var(--hi-dot)}
+.hi-m.dots>:first-child,.hi-ft.dots>:first-child{margin-left:var(--hi-dot);padding-left:0}
+.hi-m.dots>*+*::before,.hi-ft.dots>*+*::before{position:absolute;left:calc(var(--hi-dot) / 2 - 1.5px);top:calc(50% - 1.5px);margin:0}
+.hi-m.dots>.hi-go{margin-left:calc(var(--hi-dot) - 3px);padding:0 3px}
+.hi-go{color:var(--ink-3);font-variant-numeric:tabular-nums}
+.hi-go:hover{color:var(--ink)}
+.hi-rel{margin-top:10px;font-size:.875rem;line-height:1.25rem}
+/* "Extra notes" and "Details": quiet buttons at the end of the line, what they show under it */
+.hi-tg{display:inline-flex;align-items:center;gap:2px;min-height:24px;padding:0 2px;margin:0 -2px;border:0;border-radius:4px;background:none;
+  font-size:inherit;line-height:inherit;font-weight:600;color:var(--ink-2)}
+.hi-tg:hover{color:var(--ink)}
+.hi-tg .i{width:14px;height:14px;stroke-width:2.2;transition:transform .2s var(--ease)}
+.hi-tg[aria-expanded=true] .i{transform:rotate(90deg)}
+.hi-xb{margin-top:10px;padding:2px 0 2px 14px;border-left:2px solid var(--line)}
+.hi-xb+.hi-xb{margin-top:12px}
+.hi-xn{max-width:44rem;font-size:.9375rem;line-height:1.5rem;color:var(--ink-2);overflow-wrap:anywhere}
+.hi-xn p+p{margin-top:8px}
+.hi-dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;font-size:.875rem;line-height:1.25rem}
+.hi-dl>div{display:contents}
+.hi-dl dt{color:var(--ink-3)}
+.hi-dl dd{min-width:0;color:var(--ink-2);overflow-wrap:anywhere}
+.hi-hash{margin-right:10px;color:var(--ink)}
+.hi-copy{vertical-align:middle;margin:-6px 0}
+.hi-r{animation:rise .36s var(--ease-in) both}
+.hi-hit>.hi-b{animation:hi-hit 2.4s var(--ease) both}
+@keyframes hi-hit{0%,35%{background-color:var(--accent-soft)}100%{background-color:transparent}}
+
+/* runs of automatic entries, folded into one line */
+.hi-ft{font-size:.9375rem;line-height:1.5rem;color:var(--ink-2)}
+.hi-fw{font-weight:600}
+.hi-fb{min-height:24px}
+.hi-fb .i{width:16px;height:16px}
+
+/* quiet stretches: the spine turns dashed */
+.hi-gap,.hi-q{font-size:.875rem;line-height:1.25rem;color:var(--ink-3)}
+.hi-gap{position:relative;padding:0 0 32px var(--hi-bx)}
+.hi-gap::before,.hi-q::before{content:"";position:absolute;left:calc(var(--hi-ax) - 3px);top:0;bottom:0;width:6px;background:var(--sheet)}
+.hi-gap::after,.hi-q::after{content:"";position:absolute;left:calc(var(--hi-ax) - .5px);top:0;bottom:0;width:1px;
+  background:repeating-linear-gradient(to bottom,var(--hi-sp) 0 3px,transparent 3px 7px)}
+.hi-q{padding:0 0 20px}
+.hi-q::before{left:9px}
+.hi-q::after{left:11.5px}
+.hi-q>span{grid-column:2}
+
+/* the end of what is shown: more to show, older memories left out, or where the story begins */
+.hi-end{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:16px;align-items:center;padding:4px 0 0 calc(var(--hi-dl) + 16px)}
+.hi-end::after{content:"";position:absolute;left:calc(var(--hi-ax) - 3px);top:calc(50% + 2px);bottom:0;width:6px;background:var(--sheet)}
+.hi-end .hi-mk{padding-top:0}
+.hi-eb{min-width:0;font-size:.9375rem;line-height:1.5rem;color:var(--ink-2)}
+.hi-eb b{color:var(--ink)}
+.hi-more .hi-eb{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.hi-left{font-size:.875rem;line-height:1.25rem;color:var(--ink-3)}
+.hi-node{display:block;width:10px;height:10px;border-radius:50%;background:var(--sheet);box-shadow:inset 0 0 0 2px var(--hi-sp),0 0 0 4px var(--sheet)}
+.hi-flag{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--wash-2);color:var(--ink-2);box-shadow:0 0 0 4px var(--sheet)}
+.hi-flag .i{width:14px;height:14px;border-radius:0;background:none;box-shadow:none}
+
+/* narrow windows: day labels above their memories, the spine at the left edge */
+@media (max-width:720px){
+  .hi-story{--hi-ax:12px;--hi-bx:40px}
+  .hi-day{display:block;padding-bottom:8px}
+  .hi-dh{position:static;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 8px;padding:0 0 10px var(--hi-bx);text-align:left}
+  .hi-end{padding-left:0}
+  .hi-b{margin:-6px -8px;padding:6px 8px}
+}
+@media (forced-colors:active){.hi-story::before,.hi-gap::after,.hi-q::after{background:CanvasText}}

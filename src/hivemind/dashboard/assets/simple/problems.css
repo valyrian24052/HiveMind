@@ -1,0 +1,112 @@
+/* Problems (SPEC D10): this part's styles, every class starting with .pr-.
+   A card per problem: the summary row (status mark, title, facts, the chain
+   of what was tried) is one big button; the story opens under it, indented
+   to the title, and ends on a quiet band with the closing line. */
+.pr-wrap{max-width:62rem}
+.pr-tools{margin-bottom:20px}
+.pr-gone{margin:0 0 20px}
+.pr-grp+.pr-grp{margin-top:48px}
+.pr-grp .sec-h{margin-bottom:12px}
+.pr-list{list-style:none;display:grid;gap:12px}
+
+/* a row of facts split by dots. Every fact carries its dot in front and the row
+   starts 13px to the left, clipped, so a line that wraps starts on a fact, never on a dot */
+.pr-dl{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin-left:-13px;clip-path:inset(-8px -8px -8px 5px)}
+.pr-dl>*::before{content:"";display:inline-block;width:3px;height:3px;margin:0 10px 0 0;border-radius:50%;background:currentColor;opacity:.6;vertical-align:middle}
+.pr-dl>.sw{gap:0}
+
+/* ---------- the card and its summary ---------- */
+.pr-card{position:relative;container-type:inline-size;border:1px solid var(--line);border-radius:14px;background:var(--sheet);transition:border-color .15s var(--ease)}
+[data-theme=dark] .pr-card{background:var(--raise);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.pr-card.on{border-color:var(--edge)}
+.pr-card:has(.pr-tg:focus-visible){box-shadow:var(--ring)}
+.pr-sum{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr) auto 20px;grid-template-areas:"st main chain chev";
+  align-items:start;gap:4px 16px;padding:18px 20px;border-radius:13px;transition:background-color .15s var(--ease)}
+.pr-card.on .pr-sum{border-radius:13px 13px 0 0}
+.pr-sum:hover{background:var(--wash)}
+[data-theme=dark] .pr-sum:hover{background:var(--hover)}
+.pr-st{grid-area:st;display:flex;padding-top:3px}
+.pr-main{grid-area:main;min-width:0}
+.pr-h{font:600 1.125rem/1.625rem var(--font-d);color:var(--ink);overflow-wrap:anywhere;text-wrap:pretty}
+.pr-tg{display:inline;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
+.pr-tg::after{content:"";position:absolute;inset:0;z-index:1;border-radius:13px}
+.pr-card.on .pr-tg::after{border-radius:13px 13px 0 0}
+.pr-tg:focus-visible{box-shadow:none}
+.pr-t2,.pr-card.on .pr-t1{display:none}
+.pr-card.on .pr-t2{display:inline}
+.pr-m{margin-top:4px;font-size:.875rem;line-height:1.25rem;color:var(--ink-3)}
+.pr-m .newdot{margin-left:2px}
+.pr-snip{margin-top:6px;max-width:70ch;font-size:.875rem;line-height:1.25rem;color:var(--ink-2);overflow-wrap:anywhere}
+.pr-chain{grid-area:chain;display:inline-flex;align-items:center;gap:8px;height:28px;margin-top:-1px;padding:0 12px 0 8px;border-radius:999px;
+  background:var(--wash-2);color:var(--ink-2);font-size:.875rem;line-height:1.25rem;font-weight:600;white-space:nowrap}
+[data-theme=dark] .pr-chain{background:rgba(255,255,255,.06)}
+.pr-marks{display:inline-flex;align-items:center;gap:3px}
+.pr-marks .st{vertical-align:0}
+.pr-plus{margin-left:3px;font-size:.8125rem;color:var(--ink-3)}
+.pr-chev{grid-area:chev;display:flex;justify-content:center;padding-top:3px;color:var(--ink-3)}
+.pr-chev .i{transition:transform .2s var(--ease)}
+.pr-card.on .pr-chev .i{transform:rotate(180deg)}
+
+/* ---------- the story ---------- */
+.pr-b{padding:0 24px 0 56px}
+.pr-part{margin-top:20px}
+.pr-part:first-child{margin-top:6px}
+.pr-lab{display:flex;align-items:center;gap:12px;margin:0 0 4px;font-size:.875rem;line-height:1.25rem;font-weight:600;color:var(--ink-2)}
+.pr-lab::after{content:"";flex:1;height:1px;background:var(--line)}
+.pr-steps{list-style:none}
+.pr-step{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 14px;padding:8px 0}
+.pr-step:not(:last-child)::after{content:"";position:absolute;left:9.5px;top:30px;bottom:-6px;width:1px;background:var(--line)}
+.pr-sm{display:flex;justify-content:center;padding-top:2px}
+.pr-step.t .pr-sm{padding-top:4px}
+.pr-sb{min-width:0}
+.pr-sh{font-size:.875rem;line-height:1.25rem;color:var(--ink-3)}
+.pr-sh b{font-weight:600;color:var(--ink)}
+.pr-tx{margin-top:2px;max-width:70ch;font-size:1rem;line-height:1.5rem;color:var(--ink);overflow-wrap:anywhere;text-wrap:pretty}
+.pr-step.t .pr-tx{margin-top:0}
+.pr-tx b{font-weight:600}
+.pr-for{color:var(--ink-2)}
+.pr-none{color:var(--ink-3)}
+.pr-more{margin-top:6px;max-width:70ch;padding-left:12px;border-left:2px solid var(--line);font-size:.9375rem;line-height:1.375rem;color:var(--ink-2);overflow-wrap:anywhere}
+.pr-sf{margin-top:4px;font-size:.875rem;line-height:1.25rem;color:var(--ink-3)}
+.pr-acts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:10px}
+.pr-acts .btn.quiet:first-child{margin-left:-16px}
+.pr-loc{color:var(--ink-2)}
+/* the closing line: a quiet band across the foot of the card */
+.pr-foot{display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 16px;align-items:start;margin:20px -24px 0 -56px;padding:14px 24px 15px 20px;
+  border-top:1px solid var(--line);border-radius:0 0 13px 13px;background:var(--wash);font-size:.9375rem;line-height:1.5rem;color:var(--ink-2)}
+[data-theme=dark] .pr-foot{background:var(--wash-2)}
+.pr-foot .i{margin-top:2px;color:var(--ink-3)}
+.pr-foot.f .i{color:var(--accent)}
+.pr-foot.r .i{color:var(--good-t)}
+.pr-foot b{font-weight:600;color:var(--ink)}
+.pr-foot p{max-width:70ch}
+
+/* ---------- more, empty, the resolve dialog ---------- */
+.pr-more-w{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:20px}
+.pr-left{font-size:.875rem;color:var(--ink-3)}
+.pr-empty{padding-top:24px}
+.pr-qn{margin:0 0 6px;font-size:.875rem;line-height:1.25rem;font-weight:600;color:var(--ink-2)}
+.pr-qs .quote+.pr-qn{margin-top:14px}
+.pr-cons{margin-top:0}
+
+/* ---------- motion: the story rises as it opens; a card just resolved glows once ---------- */
+.pr-b.pr-anim .pr-part{animation:rise .3s var(--ease-in) both}
+.pr-b.pr-anim .pr-part:nth-child(2){animation-delay:.05s}
+.pr-b.pr-anim .pr-part:nth-child(3){animation-delay:.1s}
+.pr-b.pr-anim .pr-foot{animation:rise .3s var(--ease-in) .14s both}
+@media (prefers-reduced-motion:no-preference){
+  .pr-card.pr-just>.pr-sum{animation:pr-just 2.4s var(--ease) .3s backwards}
+}
+@keyframes pr-just{0%,35%{background-color:var(--good-soft)}100%{background-color:transparent}}
+
+/* ---------- narrow cards (the card's own width, so the menu beside it counts) ---------- */
+@container (max-width:699px){
+  .pr-sum{grid-template-columns:20px minmax(0,1fr) 20px;grid-template-areas:"st main chev" ". chain .";gap:4px 14px;padding:16px}
+  .pr-chain{justify-self:start;margin-top:8px}
+  .pr-b{padding:0 16px 0 50px}
+  .pr-foot{margin:20px -16px 0 -50px;padding:14px 16px 15px;gap:0 14px}
+}
+@container (max-width:419px){
+  .pr-b{padding:0 16px}
+  .pr-foot{margin:20px -16px 0}
+}

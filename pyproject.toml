@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling>=1.18,<1.27"]
+build-backend = "hatchling.build"
+
+[project]
+# Not plain "hivemind": that name on PyPI belongs to an unrelated project.
+name = "hivemind-memory"
+version = "0.5.0"
+description = "HiveMind: project-owned memory for AI coding agents."
+authors = [{ name = "HiveMind contributors" }]
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+  "typer>=0.12",
+  "mcp>=1.0,<3",
+  "watchdog>=4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "ruff>=0.4",
+]
+
+[project.scripts]
+hm = "hivemind.cli:main"
+hm-mcp = "hivemind.mcp_server:main"
+hm-edit-hook = "hivemind.edit_hook:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hivemind"]
+
+[tool.hatch.build.targets.sdist]
+# An allowlist, not a denylist: hatch otherwise packs every file git does not
+# ignore, so a local untracked folder (scratch data, drafts) would end up in
+# the build the moment someone builds in a working checkout.
+only-include = [
+  "src",
+  "tests",
+  "README.md",
+  "LICENSE",
+  "CHANGELOG.md",
+  "SECURITY.md",
+  "CONTRIBUTING.md",
+  "docs/SETUP.md",
+  "docs/RELEASING.md",
+  "scripts/install.py",
+  "scripts/install.cmd",
+  "scripts/install.sh",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"

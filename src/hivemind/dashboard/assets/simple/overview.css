@@ -1,0 +1,144 @@
+/* Overview (SPEC D8): this part's styles, every class starting with .ov- */
+
+/* ---------- the hero: the project on the left, its number and weeks on the right ---------- */
+.ov-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,22.5rem);gap:40px 72px;align-items:start}
+.ov-hero-0{grid-template-columns:minmax(0,1fr)}
+.ov-id{min-width:0}
+.ov-id .page-h{margin:0}
+.ov-lead{max-width:40rem}
+.ov-lead-b{display:inline;margin-left:4px;font-size:1rem;vertical-align:baseline}
+.ov-id>.props{margin-top:28px}
+.ov-path{min-width:0;overflow-wrap:anywhere}
+.ov-more{margin-top:6px}
+.ov-more>summary{margin-left:-2px;padding-right:6px}
+.ov-more>.props{margin-top:4px}
+@media (min-width:640px){.ov-id .props{grid-template-columns:11.5rem minmax(0,1fr)}.ov-id .prop dt{align-items:flex-start}}
+
+.ov-fig{min-width:0;padding-top:4px}
+.ov-n{display:block;color:var(--ink);font-variant-numeric:tabular-nums}
+.ov-unit{display:block;margin-top:2px;font:600 1.125rem/1.75rem var(--font-d);color:var(--ink)}
+.ov-wk{margin-top:14px;font-size:.9375rem;line-height:1.375rem;color:var(--ink-2)}
+.ov-wk b{color:var(--ink)}
+.ov-from{margin-top:2px;font-size:.875rem;line-height:1.25rem;color:var(--ink-3)}
+.ov-chart{margin-top:28px}
+.ov-chart .chart-t{text-wrap:balance}
+.ov-chart .plot{margin-top:14px}
+.ov-quiet{margin-top:24px;font-size:.9375rem;line-height:1.375rem;color:var(--ink-3)}
+/* the honey cell sits beside the number (from 1100px, where the number has its own column) */
+@media (min-width:1100px){.ov-hero .comb{right:-50px;top:-128px}}
+/* below 1100px the comb stays inside the page's side margin, so nothing scrolls sideways */
+@media (max-width:1099px){
+  .ov-hero{grid-template-columns:minmax(0,1fr);gap:40px}
+  .ov-hero .comb{right:calc(-1 * var(--pad))}
+  .ov-fig{display:grid;grid-template-columns:minmax(0,16rem) minmax(0,1fr);gap:24px 48px;align-items:start;padding-top:28px;border-top:1px solid var(--line)}
+  .ov-chart{margin-top:0}
+  .ov-quiet{margin-top:0;align-self:center}
+}
+@media (max-width:639px){
+  /* a project's name is often long: on a phone it gets two lines, not three */
+  .ov-id .title{font-size:2rem;line-height:2.5rem}
+  .ov-fig{grid-template-columns:minmax(0,1fr);gap:24px}
+  .ov-sentence{font-size:1.25rem;line-height:1.875rem}
+}
+
+/* the bars rise once with the count-up (never under reduced motion: the class is not set then) */
+@media (prefers-reduced-motion:no-preference){
+  .ov-rise .plot .col{transform-origin:50% 100%;animation:ov-grow .6s var(--ease-in) both}
+  .ov-rise .plot .vl{animation:ov-fade .3s var(--ease) .75s both}
+}
+@keyframes ov-grow{from{transform:scaleY(0)}to{transform:none}}
+@keyframes ov-fade{from{opacity:0}to{opacity:1}}
+
+/* ---------- where things stand ---------- */
+.ov-stand{margin-top:64px}
+.ov-kick{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:0 0 12px}
+.ov-kick h2{display:inline-flex;align-items:center;gap:8px;font-size:.875rem;line-height:1.25rem;font-weight:600;color:var(--ink-3)}
+.ov-sentence{max-width:46rem}
+.ov-next{margin-top:20px}
+.ov-chat{max-width:52rem;margin-top:36px}
+.ov-chat-h{font-size:.9375rem;line-height:1.5rem;color:var(--ink-2)}
+.ov-chat-h b{color:var(--ink)}
+.ov-chat .rows{margin-top:6px}
+.ov-also{list-style:none;display:grid;gap:12px;max-width:52rem;margin-top:24px;padding-top:24px;border-top:1px solid var(--line-2)}
+.ov-also li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:start;font-size:1rem;line-height:1.5rem;color:var(--ink-2)}
+.ov-also li>.st{justify-self:center;margin-top:4px}
+.ov-also li>.i{width:18px;height:18px;margin-top:3px;justify-self:center;color:var(--ink-3)}
+.ov-also a{font-weight:600}
+.ov-in{animation:ov-fade .4s var(--ease) both}
+
+/* ---------- key numbers ---------- */
+.ov-nums{margin-top:56px}
+/* the focus ring keeps clear of the words (the first number has no left padding) */
+.ov-nums a.stat:focus-visible{box-shadow:none}
+.ov-nums a.stat:focus-visible::after{content:"";position:absolute;inset:4px -10px 0;border-radius:12px;box-shadow:var(--ring);pointer-events:none}
+
+/* ---------- the excerpts ---------- */
+.ov-page a.row-t{font-weight:400}
+.ov-probs a.row-t,.ov-files a.row-t{font-weight:600}
+.ov-page .row-m a{position:relative;z-index:1}
+.ov-page .row-t .newdot{margin-right:2px}
+.ov-cont{margin-top:10px;padding-left:8px}
+.ov-add{margin-top:14px}
+.ov-day{margin:20px 0 2px;padding-left:8px;font-size:.875rem;line-height:1.25rem;font-weight:600;color:var(--ink-3)}
+.ov-b .sec-h+.ov-day{margin-top:0}
+/* Busiest files over Memory strength, beside Recent activity */
+.cols>.ov-stack{margin-top:56px;min-width:0}
+
+/* problems: the chain strip, then Mark as resolved… under the words */
+.ov-probs .row{grid-template-columns:auto minmax(0,1fr)}
+.ov-probs .row-a{grid-column:2;margin-top:8px}
+.ov-bad{display:inline-flex;align-items:center;gap:6px}
+.ov-page .dots>.ov-bad::before{margin-right:4px}
+.ov-bad .st{width:14px;height:14px;vertical-align:0}
+
+/* plan */
+.ov-plan .meter-w{margin:0 0 8px}
+.ov-steps{list-style:none;display:flex;flex-direction:column}
+.ov-steps li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:14px;align-items:start;min-height:52px;padding:14px 8px;font-size:1rem;line-height:1.5rem;color:var(--ink)}
+.ov-steps li+li{border-top:1px solid var(--line-2)}
+.ov-steps li>.st{justify-self:center;margin-top:4px}
+.ov-st{display:block;overflow-wrap:anywhere}
+.ov-par{display:block;margin-top:2px;font-size:.875rem;line-height:1.25rem;color:var(--ink-3);overflow-wrap:anywhere}
+.ov-done{padding-left:8px}
+
+/* busiest files: name and folder, a bar for how busy, how much trouble */
+.ov-file{grid-template-columns:minmax(0,1fr) minmax(56px,30%) 2.5rem;align-items:center;gap:2px 14px}
+.ov-file a.row-t{display:flex;align-items:baseline;gap:8px;min-width:0}
+.ov-fn{flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ov-dir{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.875rem;font-weight:400;color:var(--ink-3)}
+.ov-fbar{display:block;min-width:0}
+.ov-fbar i{display:block;height:8px;border-radius:999px;background:var(--bar)}
+.ov-fbar i.warn{background:var(--serious)}
+.ov-fbar i.crit{background:var(--crit)}
+.ov-fc{text-align:right;font-size:.9375rem;line-height:1.375rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.ov-fm{grid-column:1 / -1;margin-top:0}
+.ov-tr{display:inline-flex;align-items:center;gap:6px}
+.ov-tr .st{width:14px;height:14px;vertical-align:0}
+
+/* memory strength: the score, the five parts, what raises it */
+.ov-sc{display:flex;align-items:baseline;gap:8px}
+.ov-sc .fs-stat{color:var(--ink);font-variant-numeric:tabular-nums}
+.ov-of{font-size:1rem;line-height:1.5rem;color:var(--ink-3)}
+.ov-grade{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:.9375rem;line-height:1.375rem;font-weight:600;color:var(--ink)}
+.ov-grade .ink3{font-weight:400}
+.ov-parts{list-style:none;margin-top:18px;border-top:1px solid var(--line-2)}
+.ov-parts li{display:grid;grid-template-columns:minmax(0,1fr) minmax(64px,34%) 4.75rem;align-items:center;gap:6px 16px;min-height:48px;padding:10px 0;
+  border-bottom:1px solid var(--line-2);font-size:.9375rem;line-height:1.375rem}
+.ov-pl{color:var(--ink)}
+.ov-pbar{display:block;height:8px;border-radius:999px;background:var(--track);overflow:hidden}
+.ov-pbar i{display:block;height:100%;border-radius:999px;background:var(--bar)}
+.ov-pv{text-align:right;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ov-note{margin-top:14px;font-size:.9375rem;line-height:1.5rem;color:var(--ink-2)}
+@media (max-width:639px){
+  .ov-parts li{grid-template-columns:minmax(0,1fr) auto}
+  .ov-pbar{grid-column:1 / -1;grid-row:2}
+  .ov-file{grid-template-columns:minmax(0,1fr) 24% 2rem}
+}
+
+/* ---------- an empty project ---------- */
+.ov-empty{margin-top:48px;padding:0 32px;border-radius:var(--r);background:var(--wash)}
+.ov-empty .empty.center{padding:56px 0 60px}
+.ov-empty .btns{justify-content:center}
+@media (max-width:639px){.ov-empty{padding:0 20px}.ov-empty .empty.center{padding:40px 0 44px}}
+
+@media (forced-colors:active){.ov-fbar i,.ov-pbar i{background:CanvasText}.ov-pbar{border:1px solid CanvasText}}

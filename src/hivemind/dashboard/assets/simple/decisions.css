@@ -1,0 +1,65 @@
+/* Decisions & notes (SPEC D9): this part's styles, every class starting with .dn- */
+
+/* search, then the filter chips */
+.dn-tools{margin-bottom:12px}
+.dn-tools .search.grow{flex:0 1 480px}
+.dn-show{margin:0 0 4px}
+.dn-ro{margin-top:12px}
+.dn-out{margin-top:40px}
+.dn-out>.empty{padding-top:8px}
+
+/* rows: the text reads as text (not a bold title), links and buttons sit above the row's own link */
+.dn-rows a.row-t,.dn-mini a.row-t{font-weight:400}
+.dn-rows .dn-t{max-width:80ch}
+.dn-t .newdot{margin-right:8px}
+.dn-more{position:relative;z-index:1;min-height:24px;margin-top:2px}
+.dn-rows .row-m a,.dn-rows .row-x a,.dn-flag a,.dn-mini .row-m a{position:relative;z-index:1}
+.dn-rows .row-m a,.dn-rows .row-x a{color:var(--accent)}
+.dn-loc{display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:100%}
+.dn-loc>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dn-loc .i,.dn-rows .tag .i{color:var(--ink-3)}
+.dn-by{max-width:70ch}
+.dn-flag{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:.875rem;line-height:1.25rem;color:var(--ink-2)}
+.dn-flag-t{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--warn-t)}
+.dn-a{flex-wrap:nowrap}
+@media (min-width:640px){.dn-rows .row-a{margin-top:-8px}}
+@media (max-width:639px){.dn-rows .row-a{margin-top:8px}}
+
+/* the replaced decisions: a disclosure that reads as the group's heading */
+.dn-old>summary{display:flex;align-items:center;gap:8px;min-height:40px;color:var(--ink)}
+.dn-old>summary h2{font:600 1.25rem/1.75rem var(--font-d);color:var(--ink)}
+.dn-old>summary .c{font-size:.9375rem;font-weight:400;color:var(--ink-3);font-variant-numeric:tabular-nums;margin-left:4px}
+.dn-old>summary .i{width:18px;height:18px;color:var(--ink-3)}
+.dn-old>summary:hover h2{color:var(--ink)}
+.dn-old>.disc-b{padding-top:5px}
+.dn-old .sec-sub{margin:0 0 12px}
+
+/* the detail panel */
+.dn-ptext{font-size:1.125rem;line-height:1.75rem;color:var(--ink);overflow-wrap:anywhere;text-wrap:pretty}
+.dn-ptext .newdot{margin-right:10px;vertical-align:2px}
+.dn-pcut,.dn-qnote{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:.875rem;line-height:1.25rem;color:var(--ink-3)}
+.dn-pcut .i,.dn-qnote .i{margin-top:2px;flex:none}
+.dn-pflag:not(:empty){margin-top:20px}
+.dn-pc .callout-x p+ul,.dn-pc .callout-x ul+a{margin-top:8px}
+.dn-others{list-style:none;display:grid;gap:4px}
+.dn-others a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--ink-3);text-underline-offset:3px}
+.dn-others a:hover{color:var(--accent);text-decoration-color:currentColor}
+.dn-p>.props{margin-top:24px}
+.dn-ps{margin-top:28px}
+.dn-ps>h3{margin:0 0 6px;font:600 1rem/1.5rem var(--font-d);color:var(--ink)}
+.dn-pmore{font-size:1rem;line-height:1.5rem;color:var(--ink-2);overflow-wrap:anywhere}
+.dn-mini .row{padding-left:8px;padding-right:8px}
+.dn-tech{margin-top:28px}
+.dn-tech .props code{overflow-wrap:anywhere}
+.dn-tech .prop dd{gap:8px 10px}
+.dn-tech .prop dd code+code{margin-left:0}
+.pn-f .dn-rm{margin-right:auto}
+
+/* the dialogs */
+.dn-note{display:flex;gap:8px;align-items:flex-start;margin-top:4px;font-size:.875rem;line-height:1.25rem;color:var(--ink-3)}
+.dn-note .i{margin-top:2px;flex:none}
+.dn-qk{display:flex;align-items:center;gap:8px;margin:16px 0 6px;font-size:.875rem;line-height:1.25rem;font-weight:600;color:var(--ink-2)}
+.dn-qk:first-child{margin-top:0}
+
+/* the add and edit dialogs: a short radio card keeps its hint under its label (cards share one height) */
+.dn-dlg .choice{align-content:start}

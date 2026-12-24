@@ -1,0 +1,3 @@
+# Normalize text across platforms; Windows batch files need CRLF.
+* text=auto eol=lf
+*.cmd text eol=crlf

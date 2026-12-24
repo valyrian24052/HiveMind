@@ -1,0 +1,54 @@
+/* Plan (SPEC D11): this part's styles, every class starting with .pl- .
+   A document: the progress on top, then the lanes on one left edge, the
+   marks and bullets hanging in a 24px gutter. Done and Not planned are
+   quieter; on a wide sheet they sit beside Now and Next. */
+.pl{container-type:inline-size}
+
+/* progress: the sentence and the meter, as wide as the text below */
+.pl-top{max-width:70ch;margin:0 0 40px}
+.pl-top .meter-w{margin-top:14px}
+.pl-top .meter{height:10px}
+.pl-in .meter i.on{animation:pl-fill .3s var(--ease) both}
+.pl-in .meter.cont i{animation:pl-grow .6s var(--ease) both;transform-origin:0 50%}
+@keyframes pl-fill{from{background-color:var(--track)}}
+@keyframes pl-grow{from{transform:scaleX(0)}}
+
+/* the plan's own words before its first section */
+.pl-intro{margin:0 0 48px;color:var(--ink-2)}
+
+/* lanes: one column, or Now and Next beside Done and Not planned */
+.pl-lanes{display:grid;grid-template-columns:minmax(0,1fr);row-gap:56px}
+.pl-main,.pl-side{min-width:0}
+@container (min-width:940px){
+  .pl-lanes.two{grid-template-columns:minmax(0,70ch) minmax(17rem,25rem);column-gap:64px;justify-content:start;align-items:start}
+  .pl-lanes.two .pl-side .prose{font-size:.9375rem;line-height:1.5rem}
+  .pl-lanes.two .pl-side .prose li.chk .box{top:4px}
+}
+.pl-lane .sec-h{gap:4px 6px;margin-bottom:10px}
+.pl-mk{display:flex;align-self:center;width:18px}
+.pl-mk .st{width:18px;height:18px;vertical-align:0}
+.pl-lane .sec-h .c{margin-left:6px}
+.pl-ln{margin:-6px 0 14px;padding-left:24px;overflow-wrap:anywhere}
+
+/* the text: everything on one edge, list marks and step marks in the gutter */
+.pl-body{padding-left:24px}
+.pl-body>ul,.pl-body>ol{margin-left:-24px}
+.pl .prose li,.pl .prose p{text-wrap:pretty}
+.pl .prose li::marker{color:var(--ink-3)}
+.pl .prose ol>li::marker{color:var(--ink-2);font-variant-numeric:tabular-nums}
+.pl .prose li.chk{padding-left:24px}
+.pl .prose li.chk .box{top:5px;width:16px;height:16px;border:0;border-radius:0;background:none}
+.pl .prose li.chk .box .st{display:block;width:16px;height:16px;vertical-align:0}
+/* a numbered step keeps its number: "3. ○ Hand-over guide" */
+.pl .prose ol>li.chk{list-style:decimal;margin-left:0}
+/* a list that carries on one level in (md() starts a new list for it) stays close to its parent */
+.pl .prose :is(ul,ol)+:is(ul,ol):has(>li:first-child[style]){margin-top:4px}
+.pl .prose .pl-sh{margin-top:32px}
+.pl .prose .pl-sh:first-child{margin-top:0}
+.pl-c{margin-left:10px;font:400 .9375rem/1.5rem var(--font);color:var(--ink-3)}
+.pl .prose h5{margin-top:16px;font-size:1rem;font-weight:600;color:var(--ink-2)}
+.pl .prose pre{max-width:100%}
+
+/* done and decided against: quieter than what is still to do */
+.pl-done .pl-body,.pl-dropped .pl-body{color:var(--ink-2)}
+.pl-dropped .prose li::marker{color:var(--ink-3)}

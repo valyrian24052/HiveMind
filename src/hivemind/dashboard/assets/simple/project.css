@@ -1,0 +1,5 @@
+/* The project page: the search view (the sections bring their own styles,
+   each with its own prefix). Everything else is in base.css. */
+#view-search .tools{margin-bottom:8px}
+#view-search .sec{margin-top:40px}
+#view-search .row-t{font-weight:400}

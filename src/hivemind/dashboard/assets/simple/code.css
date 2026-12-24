@@ -1,0 +1,135 @@
+/* Code history (SPEC D14): this part's styles, every class starting with .ch- */
+
+/* the head: a code folder picker when there are several */
+.ch-pick{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.ch-pick-l{font-size:.875rem;line-height:1.25rem;font-weight:600;color:var(--ink-3)}
+
+/* the story first: the sentence, then who, since when and what is open */
+.ch-sent b{font-weight:600}
+.ch-sum{max-width:64ch;margin:12px 0 0;font-size:1.0625rem;line-height:1.625rem;color:var(--ink-2);text-wrap:pretty}
+.ch-new{margin-top:16px}
+.ch-miss:not(:empty){margin-top:24px}
+
+/* the history and, from 1280px, a side column beside it */
+.ch-lay{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;align-items:start}
+@media (min-width:1280px){.ch-lay{grid-template-columns:minmax(0,1fr) 280px;gap:64px}}
+@media (min-width:1900px){.ch-lay{grid-template-columns:minmax(0,1fr) 312px;gap:72px}}
+
+/* months, then days (the day in a column of its own), then the changes */
+.ch-month{margin-top:44px}
+.ch-mh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.ch-mh h2{font:600 1.25rem/1.75rem var(--font-d);color:var(--ink)}
+.ch-mh .c{font-size:.9375rem;line-height:1.375rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.ch-day{display:grid;grid-template-columns:108px minmax(0,1fr);column-gap:20px;border-bottom:1px solid var(--line-2)}
+.ch-day:last-child{border-bottom:0}
+/* the day stays in view beside a long day's changes */
+.ch-dh{position:sticky;top:calc((var(--inset) + var(--topbar) + 8px) / var(--zoom,1));align-self:start;padding:16px 0 12px;font-size:.875rem;line-height:1.25rem;font-weight:400}
+.ch-dh .wd{display:block;font-weight:600;color:var(--ink)}
+.ch-dh .dm{display:block;color:var(--ink-3)}
+.ch-row{grid-template-columns:20px minmax(0,1fr) auto}
+.ch-row.on{background:var(--wash);box-shadow:inset 3px 0 0 var(--accent)}
+.ch-row .row-i{min-height:24px}
+.ch-row .row-t .newdot{margin-right:2px}
+/* who, then when on narrow windows: a dot between, never at the start of a line (the first
+   dot of each line falls in the clipped margin) */
+.ch-row .row-m.ch-meta{display:block;margin-top:4px;overflow:hidden}
+.ch-mi{display:flex;flex-wrap:wrap;align-items:center;row-gap:2px;margin-left:-23px}
+.ch-mi>span{display:inline-flex;align-items:center;min-width:0;overflow-wrap:anywhere}
+.ch-mi>span::before{content:"";flex:none;width:3px;height:3px;margin:0 10px;border-radius:50%;background:currentColor;opacity:.6}
+.ch-chips{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:8px}
+.ch-chips .tag{white-space:normal;align-items:flex-start;gap:6px;overflow-wrap:anywhere}
+.ch-chips .tag .i{margin-top:3px}
+.ch-seg{display:inline-block}
+.ch-time{padding-top:2px;font-size:.875rem;line-height:1.25rem;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ch-mi>.ch-tn{display:none}
+
+/* the mark of a change: a ring; filled for the change open on this computer; two lines for a join */
+.ch-node{position:relative;display:block;flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--ink-3);background:var(--sheet)}
+.ch-node.cur{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.ch-node.merge{display:grid;place-items:center;width:20px;height:20px;border:0;border-radius:6px;background:none;color:var(--ink-3);box-shadow:none}
+.ch-node.merge .i{width:16px;height:16px;stroke-width:2}
+.ch-node.merge.cur{color:var(--accent)}
+
+
+/* the end of the list */
+.ch-more{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-top:28px}
+.ch-mx{font-size:.875rem;line-height:1.25rem;color:var(--ink-3)}
+.ch-end{display:flex;align-items:flex-start;gap:10px;margin-top:28px;font-size:.9375rem;line-height:1.375rem;color:var(--ink-3)}
+.ch-end .i{width:18px;height:18px;margin-top:2px;flex:none}
+
+/* the side column: who saved changes, milestones, the words */
+.ch-side{display:grid;gap:40px;align-content:start;min-width:0}
+.ch-blk h2{margin:0 0 14px;font:600 1.125rem/1.625rem var(--font-d);color:var(--ink)}
+.ch-note{margin:-10px 0 12px;font-size:.875rem;line-height:1.25rem;color:var(--ink-3)}
+.ch-people{list-style:none;display:grid;gap:14px}
+.ch-people li{display:flex;align-items:center;gap:12px;min-width:0}
+.ch-av{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--wash-2);color:var(--ink-2);
+  font-size:.8125rem;line-height:1;font-weight:600;letter-spacing:.02em}
+[data-theme=dark] .ch-av{background:rgba(255,255,255,.08)}
+.ch-pw{display:grid;min-width:0}
+.ch-pn{font-size:.9375rem;line-height:1.375rem;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.ch-pc{font-size:.875rem;line-height:1.25rem;color:var(--ink-3)}
+.ch-people .ch-pmore{padding-left:48px;font-size:.875rem;line-height:1.25rem;color:var(--ink-3)}
+.ch-miles{list-style:none;display:grid;gap:2px;margin:0 -10px}
+.ch-mile{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:8px 10px;border:0;border-radius:8px;background:none;
+  color:var(--ink);font-size:.9375rem;line-height:1.375rem;text-align:left;transition:background-color .15s var(--ease)}
+.ch-mile:hover{background:var(--hover)}
+.ch-mile .i{width:18px;height:18px;color:var(--honey-t)}
+.ch-mn{min-width:0;font-weight:600;overflow-wrap:anywhere}
+.ch-md{margin-left:auto;padding-left:12px;font-size:.875rem;color:var(--ink-3);white-space:nowrap}
+.ch-gw{padding:22px 22px 24px;border-radius:14px;background:var(--wash)}
+[data-theme=dark] .ch-gw{background:var(--raise);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.ch-gl{display:grid;gap:16px}
+.ch-gl dt{display:flex;align-items:center;gap:8px;font-size:.9375rem;line-height:1.375rem;font-weight:600;color:var(--ink)}
+.ch-gl dt .i{width:16px;height:16px;stroke-width:2;color:var(--ink-3)}
+.ch-gl dd{margin:2px 0 0 24px;font-size:.875rem;line-height:1.375rem;color:var(--ink-2);text-wrap:pretty}
+.ch-dev{color:var(--ink-3)}
+/* under the history (below 1280px): set apart by a line; two columns where there is room */
+@media (max-width:1279px){.ch-side{padding-top:40px;border-top:1px solid var(--line)}}
+@media (min-width:640px) and (max-width:1279px){
+  .ch-side{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+  .ch-gw{grid-column:1/-1}
+  .ch-gl{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px}
+}
+
+/* the panel: one change */
+.ch-pchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.ch-msg{margin:0 0 8px}
+.ch-nomsg{margin:0 0 8px}
+.ch-props{margin-top:16px;padding-top:8px;border-top:1px solid var(--line)}
+.ch-rel{margin-top:28px}
+.ch-rh{margin:0 0 6px;font:600 1rem/1.5rem var(--font-d);color:var(--ink)}
+.ch-rn{margin:0 0 6px;font-size:.875rem;line-height:1.25rem;color:var(--ink-3)}
+.ch-rl{list-style:none;display:grid;gap:2px;margin:0 -10px}
+.ch-ri{display:grid;grid-template-columns:20px minmax(0,1fr) 16px;align-items:start;gap:12px;width:100%;min-height:48px;padding:10px;
+  border:0;border-radius:10px;background:none;color:var(--ink);text-align:left;transition:background-color .15s var(--ease)}
+button.ch-ri:hover{background:var(--hover)}
+.ch-ri .ch-node{margin:5px 0 0 4px}
+.ch-ri .ch-node.merge{margin:1px 0 0}
+.ch-ri>.i{width:16px;height:16px;margin-top:3px;color:var(--ink-3)}
+.ch-rb{display:block;min-width:0}
+.ch-rt{display:block;font-size:.9375rem;line-height:1.375rem;font-weight:600;overflow-wrap:anywhere}
+.ch-rm{display:block;margin-top:2px;font-size:.875rem;line-height:1.25rem;color:var(--ink-3)}
+.ch-gone .ch-rt{font-weight:400;color:var(--ink-2)}
+.ch-tech{margin-top:28px;padding-top:12px;border-top:1px solid var(--line)}
+.ch-dl{display:grid;gap:14px;padding-top:4px;font-size:.875rem;line-height:1.375rem}
+.ch-dl dt{color:var(--ink-3)}
+.ch-dl dd{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:2px 0 0;min-width:0;color:var(--ink);overflow-wrap:anywhere}
+.ch-dl code{font-family:var(--mono);font-size:.8125rem;line-height:1.25rem;word-break:break-all}
+.ch-id{padding:2px 6px;border-radius:6px;background:var(--wash-2)}
+[data-theme=dark] .ch-id{background:rgba(255,255,255,.07)}
+.ch-ref{display:block;color:var(--ink-2)}
+.ch-ref code{color:var(--ink)}
+
+/* narrow windows: the day above its changes, the time in the line under the title */
+@media (max-width:639px){
+  .ch-month{margin-top:36px}
+  .ch-day{grid-template-columns:minmax(0,1fr)}
+  .ch-dh{position:static;padding:16px 0 0}
+  .ch-dh .wd,.ch-dh .dm{display:inline}
+  .ch-row{grid-template-columns:20px minmax(0,1fr)}
+  .ch-time{display:none}
+  .ch-mi>.ch-tn{display:inline-flex}
+  .ch-side{padding-top:32px}
+  .ch-gw{padding:18px 18px 20px}
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="referrer" content="no-referrer"/>
+<link rel="icon" type="image/svg+xml" href="{{FAVICON}}"/>
+<title>HiveMind · dashboard</title>
+<script nonce="{{NONCE}}">try{document.documentElement.setAttribute('data-theme',localStorage.getItem('hm-theme')||'dark');}catch(e){}{{VIEW_JS}}</script>
+<style>
+{{CSS}}</style></head>
+<body><div class="wrap">
+  <header class="top">
+    <div class="brand">
+      {{LOGO}}
+      <span>hive<span class="mind">mind</span></span><span class="sl">/</span><span class="pg">dashboard</span>
+    </div>
+    <div class="status" id="status"><span class="dot" id="dot"></span><span id="pill">live</span><span class="sl">&middot;</span><span id="gen"></span></div>
+    <div class="sp"></div>
+    <span class="cmd" id="cmd">$ hm dashboard</span>
+    <button class="btn" id="refresh" title="Re-read every project">refresh<kbd>r</kbd></button>
+    <button class="btn" id="to-simple" title="Switch to the simple view: the same memory in plain words">simple view<kbd>v</kbd></button>
+    <button class="btn" id="theme" title="Switch between dark and light">theme<kbd>t</kbd></button>
+  </header>
+  <section class="kpis" id="kpis"></section>
+  <div class="main">
+    <div class="lists">
+    <section class="panel">
+      <div class="ph">
+        <span class="lab">Projects <span class="dim" id="count"></span></span>
+        <label class="filter"><span aria-hidden="true">&gt;</span><input id="q" placeholder="filter projects and scratch" autocomplete="off" spellcheck="false" aria-label="Filter projects and scratch sessions"/><kbd>/</kbd></label>
+      </div>
+      <div class="thead"><span>Project</span><span class="c-band">Activity &middot; 32 wk</span><span class="r">Events</span><span class="r c-fix">Fixes</span><span class="r">Open</span><span class="r">Last</span></div>
+      <div id="rows" role="listbox" aria-label="Projects"></div>
+    </section>
+    <section class="panel spanel" id="spanel" hidden>
+      <div class="ph">
+        <span class="lab">Scratch <span class="dim" id="scount"></span></span>
+        <span class="ph-note">generic work from Claude Code sessions outside any project</span>
+      </div>
+      <div class="thead s-thead"><span>Session</span><span class="r">Items</span><span class="r">Open</span><span class="r">Last</span></div>
+      <div id="srows" role="listbox" aria-label="Scratch sessions"></div>
+    </section>
+    </div>
+    <aside class="panel detail" id="detail" aria-live="polite"></aside>
+  </div>
+  <footer class="foot">
+    <span>local only &middot; read from each project's .hivemind/ and HiveMind's scratch folder &middot; changes only what you move here</span>
+    <span>&uarr;&darr; select &middot; o or enter open &middot; / filter &middot; r refresh &middot; t theme &middot; v simple view</span>
+    <span>HiveMind {{VERSION}}</span>
+  </footer>
+</div>
+<div id="tip" role="tooltip"></div>
+<script nonce="{{NONCE}}">
+var DATA={{DATA}};
+{{COMMON_JS}}
+{{PAGE_JS}}</script></body></html>

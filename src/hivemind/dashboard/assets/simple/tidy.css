@@ -1,0 +1,177 @@
+/* Tidy up (SPEC D15): this part's styles, every class starting with .td- */
+
+/* the head: "Check again" beside the title on wide screens */
+@media (min-width:900px){
+  .td-head .page-h{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px}
+  .td-head .page-h>*{grid-column:1}
+  .td-head .page-a{grid-column:2;grid-row:1 / span 2;align-self:start;margin-top:4px}
+}
+
+/* a dark .card has its own inset box-shadow, which would hide the global focus ring on a card */
+.td-grid>.td-card:focus-visible{box-shadow:var(--ring)}
+
+/* "4 suggestions: 1 possible disagreement, 1 repeat and 2 out of date." */
+.td-sum{margin:-8px 0 20px;padding:2px 0;font-size:1rem;line-height:1.5rem;color:var(--ink-2);border-radius:8px;text-wrap:pretty}
+.td-sum>b{color:var(--ink)}
+.td-hid{display:inline-flex;max-width:100%;margin-left:14px;font-size:.9375rem;color:var(--ink-3)}
+.td-hid .td-dl{padding-right:4px;margin-right:-4px}
+.td-hid .link,.td-again{min-height:28px}
+.td-body .link,.td-meta a{border-radius:6px}
+
+/* the cards: one column, two from 1100px; a wide card (or one left alone) takes the full width */
+.td-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:1100px){.td-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.td-grid>.wide{grid-column:1 / -1}}
+.td-card{display:flex;flex-direction:column;min-width:0;container-type:inline-size;scroll-margin:96px 0}
+.td-ch{display:flex;align-items:flex-start;gap:16px}
+.td-cht{flex:1;min-width:0}
+.td-eb{margin:0 0 2px;font-size:.8125rem;line-height:1.25rem;font-weight:600;color:var(--ink-3)}
+.td-t{font:600 1.125rem/1.625rem var(--font-d);color:var(--ink);text-wrap:balance;overflow-wrap:anywhere}
+.td-sub{max-width:100ch;margin-top:4px;font-size:.9375rem;line-height:1.375rem;color:var(--ink-2);text-wrap:pretty;overflow-wrap:anywhere}
+.td-cb{flex:1 0 auto;margin-top:20px}
+.td-cb:empty{display:none}
+.td-cf{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line-2)}
+.td-acts{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.td-acts:empty{display:none}
+.td-acts.td-in{margin-top:14px}
+.td-dis{margin-left:auto}
+.td-card .btn .go,.td-cf a.btn .i{width:16px;height:16px;stroke-width:2;margin:0 -2px 0 0}
+
+/* might disagree: the older and the newer side by side once the card has room */
+.td-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@container (min-width:600px){.td-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.td-w{min-width:0;padding:14px 16px 16px;border:1px solid var(--line-2);border-radius:12px;background:var(--sunken)}
+.td-wl{margin:0 0 6px;font-size:.875rem;line-height:1.25rem;color:var(--ink-3)}
+.td-wl b{font-weight:600;color:var(--ink-2)}
+.td-w-n .td-wl b{color:var(--accent)}
+.td-wx{font-size:.9375rem;line-height:1.5rem;color:var(--ink);overflow-wrap:anywhere;text-wrap:pretty}
+.td-note,.td-warn{display:flex;align-items:flex-start;gap:8px;font-size:.875rem;line-height:1.25rem}
+.td-note{margin-top:12px;color:var(--ink-3)}
+.td-warn{margin:0 0 12px;font-weight:600;color:var(--warn-t)}
+.td-note .i,.td-warn .st{flex:none;margin-top:2px}
+
+/* long texts: a few lines, then "Show all" */
+.td-clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.td-wx.td-clamp{-webkit-line-clamp:6}
+.td-clamp.td-open{display:block;-webkit-line-clamp:unset;overflow:visible}
+.td-more{min-height:28px;margin-top:2px}
+
+/* rows with a tick: the whole row reads as one choice, ticked rows in the accent wash */
+.td-list{list-style:none;display:grid;gap:8px}
+.td-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:2px 10px;padding:10px 10px 12px 6px;
+  border:1px solid transparent;border-radius:12px;background:var(--sunken);transition:background-color .15s var(--ease),border-color .15s var(--ease)}
+.td-row.on{background:var(--accent-soft);border-color:var(--accent-line)}
+.td-box{display:grid;place-items:center;width:36px;height:36px;margin-top:-4px;border-radius:8px;cursor:pointer}
+.td-row.td-fixed{grid-template-columns:minmax(0,1fr) auto;padding-left:16px}
+.td-tick{width:20px;height:20px;margin:0;accent-color:var(--accent);cursor:pointer}
+.td-tick:focus-visible{box-shadow:var(--ring);border-radius:4px}
+.td-rb{min-width:0;padding-top:4px}
+.td-fixed .td-rb{padding-top:2px}
+.td-long .td-clamp{-webkit-line-clamp:2}
+.td-x{display:block;font-size:.9375rem;line-height:1.5rem;color:var(--ink);overflow-wrap:anywhere;text-wrap:pretty;cursor:pointer}
+p.td-x{cursor:auto}
+a.td-xl{font-weight:600;border-radius:6px}
+a.td-xl:hover{color:var(--accent);text-decoration:none}
+.td-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:6px;font-size:.875rem;line-height:1.25rem;color:var(--ink-3)}
+.td-dl{display:flex;align-items:center;flex-wrap:wrap;gap:2px 21px;min-width:0;overflow:hidden;padding:4px 0 4px 4px;margin:-4px 0 -4px -4px}
+.td-dl>*{position:relative;min-width:0}
+.td-dl>*::before{content:"";position:absolute;left:-12px;top:50%;width:3px;height:3px;margin-top:-1px;border-radius:50%;background:var(--ink-3)}
+.td-meta .sw{gap:6px}
+.td-meta .chip{height:22px;padding:0 9px;font-size:.75rem}
+.td-row.on .chip-accent{background:var(--sheet)}
+.td-row.on .td-stays{display:none}
+.td-k{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2)}
+.td-f{display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:100%}
+.td-f>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.td-f .i{color:var(--ink-3)}
+.td-ra{display:flex;align-items:center;margin:-2px -2px 0 0}
+.td-tl{margin-top:10px;font-size:.875rem;line-height:1.25rem;color:var(--ink-2)}
+.td-nt{font-variant-numeric:tabular-nums}
+.td-all{min-height:32px}
+.td-disc>summary{min-height:40px}
+.td-disc>.disc-b{padding-top:10px}
+
+/* loading: the cards' outline while HiveMind reads the memory */
+.td-wait{border-radius:12px}
+.td-wait>.loading{padding:0 0 20px}
+.td-skel{gap:0;pointer-events:none}
+.td-skel .tile{opacity:.7}
+.td-sk{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--wash-2) 0%,var(--wash) 50%,var(--wash-2) 100%);background-size:200% 100%;
+  animation:shimmer 1.6s linear infinite}
+.td-sk.w1{width:28%;height:10px;margin-top:4px}
+.td-sk.w2{width:72%;height:16px;margin-top:10px}
+.td-sk.w3{width:92%;margin-top:12px}
+.td-sk.w4{width:100%;height:64px;margin-top:24px;border-radius:12px}
+.td-sk.w5{width:44%;height:40px;margin-top:20px;border-radius:10px}
+[data-theme=dark] .td-sk{background-image:linear-gradient(90deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.09) 50%,rgba(255,255,255,.05) 100%)}
+
+/* a fresh check runs: the cards stay, dimmed and out of reach */
+.td-body{transition:opacity .15s var(--ease)}
+.td-dim{opacity:.45;pointer-events:none}
+.td-err .tile{background:var(--warn-soft);color:var(--warn-t)}
+
+/* the retire confirmation: each decision named, then quoted whole */
+.td-q{display:grid}
+.td-ql{margin:16px 0 8px;font-size:.875rem;line-height:1.25rem;color:var(--ink-3)}
+.td-qw{display:inline-flex;align-items:center;gap:8px}
+.td-q>.td-ql:first-child{margin-top:0}
+.td-ql b{font-weight:600;color:var(--ink)}
+.td-ql .st{width:14px;height:14px}
+.td-qnote{display:flex;align-items:flex-start;gap:8px;margin-top:8px;font-size:.875rem;line-height:1.25rem;color:var(--ink-3)}
+.td-qnote .i{flex:none;margin-top:2px}
+
+/* "Check again" while it runs: the arrows turn, the words say so */
+.btn.td-spin{opacity:1;cursor:progress}
+.td-spin .i{animation:spin .9s linear infinite}
+
+/* #tidy/<id>: the card it names, pointed out once */
+.td-flash{animation:td-flash 1.8s var(--ease) 1}
+@keyframes td-flash{0%,35%{box-shadow:0 0 0 4px var(--accent-line)}100%{box-shadow:0 0 0 4px transparent}}
+
+/* nothing to tidy: the logo's cells settle, a check, a little light */
+.td-clear{display:grid;justify-items:center;gap:6px;padding:48px 16px 64px;text-align:center;border-radius:20px}
+.td-glyph{position:relative;display:grid;place-items:center;width:112px;height:112px;margin-bottom:22px;border-radius:50%;
+  background:var(--honey-soft);box-shadow:0 0 0 12px var(--glow-h),0 0 0 28px var(--glow-h2),0 18px 48px -12px var(--glow-b)}
+.td-glyph::after{content:"";position:absolute;inset:0;border:2px solid var(--honey);border-radius:50%;opacity:0;pointer-events:none;animation:td-ring 1.2s var(--ease) .6s}
+.td-halo{position:absolute;inset:-28px;border-radius:50%;background:radial-gradient(closest-side,var(--glow-b2),transparent);pointer-events:none}
+.td-glyph .mark{position:relative;width:64px;height:64px}
+.td-glyph .mark path{transform-box:fill-box;transform-origin:center;animation:td-cell .42s var(--ease-in) backwards}
+.td-glyph .mark path:nth-child(1){animation-delay:.12s}
+.td-glyph .mark path:nth-child(2){animation-delay:.17s}
+.td-glyph .mark path:nth-child(3){animation-delay:.22s}
+.td-glyph .mark path:nth-child(4){animation-delay:.27s}
+.td-glyph .mark path:nth-child(5){animation-delay:.32s}
+.td-glyph .mark path:nth-child(6){animation-delay:.37s}
+.td-glyph .mark path:nth-child(7){animation-delay:.46s}
+.td-ok{position:absolute;right:-2px;bottom:-2px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--good);color:#FFFFFF;
+  box-shadow:0 0 0 4px var(--sheet);animation:td-pop .46s cubic-bezier(.3,1.5,.5,1) .62s backwards}
+.td-ok .i{width:20px;height:20px;stroke-width:2.6}
+.td-spark{position:absolute;color:var(--honey);opacity:.85;animation:td-spark .9s var(--ease) backwards}
+.td-spark.s1{top:-6px;right:-14px;animation-delay:.8s}
+.td-spark.s2{left:-16px;bottom:18px;animation-delay:.95s}
+.td-clear-t{font:600 1.5rem/2.125rem var(--font-d);letter-spacing:-.003em;color:var(--ink);animation:rise .4s var(--ease-in) .3s backwards}
+.td-clear-x{max-width:48ch;font-size:1.0625rem;line-height:1.625rem;color:var(--ink-2);animation:rise .4s var(--ease-in) .38s backwards}
+.td-again{margin-top:6px}
+@keyframes td-ring{from{opacity:.6;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
+@keyframes td-cell{from{opacity:0;transform:scale(.3)}}
+@keyframes td-pop{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:none}}
+@keyframes td-spark{0%{opacity:0;transform:scale(.2) rotate(-30deg)}45%{opacity:1;transform:scale(1.1) rotate(0)}100%{opacity:.85;transform:scale(1)}}
+
+@media (max-width:639px){
+  .td-card{padding:18px 16px}
+  .td-ch>.tile{display:none}
+  .td-row{grid-template-columns:auto minmax(0,1fr);padding-right:8px}
+  .td-ra{grid-column:2;margin:4px 0 0 -12px}
+  .td-hid{margin-left:0}
+  .td-acts{flex:1 1 100%}
+  .td-acts .btn{flex:1 1 auto}
+  .td-dis{flex:1 1 100%;margin-left:0}
+  .td-clear{padding-top:32px}
+}
+@media (prefers-reduced-motion:reduce){
+  .td-sk,.td-flash,.td-spin .i,.td-glyph,.td-glyph *,.td-glyph::after,.td-clear-t,.td-clear-x{animation:none!important}
+  .td-row,.td-body{transition:none}
+}
+@media (forced-colors:active){
+  .td-row.on{outline:2px solid Highlight}
+  .td-ok{forced-color-adjust:none}
+}

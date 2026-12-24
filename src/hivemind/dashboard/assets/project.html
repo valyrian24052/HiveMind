@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="referrer" content="no-referrer"/>
+<link rel="icon" type="image/svg+xml" href="{{FAVICON}}"/>
+<title>{{TITLE}} · HiveMind</title>
+<script nonce="{{NONCE}}">try{document.documentElement.setAttribute('data-theme',localStorage.getItem('hm-theme')||'dark');}catch(e){}{{VIEW_JS}}</script>
+<style>
+{{CSS}}</style></head>
+<body class="proj"><div class="wrap">
+  <header class="top">
+    <div class="brand">
+      {{LOGO}}
+      <a class="crumb" href="/" id="up">hive<span class="mind">mind</span></a><span class="sl">/</span><a class="crumb pg" href="/" id="home">dashboard</a><span class="sl">/</span><span class="cur" id="crumb">{{TITLE}}</span>
+    </div>
+    <div class="status" id="status"><span class="dot" id="dot"></span><span id="pill">live</span><span class="sl">&middot;</span><span id="gen"></span></div>
+    <div class="sp"></div>
+    <select class="pick" id="pick" aria-label="Switch project" title="Switch project ( [ and ] )"></select>
+    <a class="btn" id="back" href="/" title="Back to the list of projects">all projects<kbd>esc</kbd></a>
+    <button class="btn" id="refresh" title="Re-read this project">refresh<kbd>r</kbd></button>
+    <button class="btn" id="to-simple" title="Switch to the simple view: the same memory in plain words">simple view<kbd>v</kbd></button>
+    <button class="btn" id="theme" title="Switch between dark and light">theme<kbd>t</kbd></button>
+  </header>
+  <section class="hero" id="hero"></section>
+  <section class="kpis pk" id="kpis"></section>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Views of this project"></nav>
+  <main id="view" role="tabpanel"></main>
+  <footer class="foot">
+    <span>local only &middot; read from this project's .hivemind/ &middot; changes only what you change on this page</span>
+    <span><span id="keys-views">1&ndash;8 views</span> &middot; esc all projects &middot; [ ] other projects &middot; / filter &middot; t theme &middot; v simple view</span>
+    <span>HiveMind {{VERSION}}</span>
+  </footer>
+</div>
+<div id="tip" role="tooltip"></div>
+<script nonce="{{NONCE}}">
+var DATA={{DATA}};
+{{COMMON_JS}}
+{{PAGE_JS}}</script></body></html>

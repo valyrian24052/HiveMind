@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" data-view="simple"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="referrer" content="no-referrer"/>
+<link rel="icon" type="image/svg+xml" href="{{FAVICON}}"/>
+<title>{{TITLE}}</title>
+<script nonce="{{NONCE}}">(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('hm-theme');}catch(e){}
+if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+d.setAttribute('data-theme',t);})();{{VIEW_JS}}</script>
+<style>
+{{CSS}}</style></head>
+<body class="s-{{PAGE}}" data-version="{{VERSION}}">
+<a class="skip" href="#main">Skip to the content</a>
+<aside class="side" id="side" aria-label="Sidebar"><div class="side-in">
+  <div class="side-top"><a class="brand" href="/" id="brand">{{LOGO}}<span class="word">hive<span class="mind">mind</span></span><span class="sr">, all projects</span></a></div>
+  <div id="side-body"></div>
+</div></aside>
+<div class="scrim" id="scrim" hidden></div>
+<div class="topcap" aria-hidden="true"></div>
+<header class="topbar" id="bar"></header>
+<main class="sheet" id="main" tabindex="-1"><div id="app"></div></main>
+<div id="tip" role="tooltip"></div>
+<div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="alert" class="toast" role="alert" aria-atomic="true"></div>
+<script nonce="{{NONCE}}">
+var DATA={{DATA}};
+</script>
+{{SCRIPTS}}
+</body></html>
